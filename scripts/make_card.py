@@ -17,7 +17,7 @@ CONFIG = {
         ("WM", "Niri"),
         ("Role", "Computer Engineering student"),
         ("Focus", "Networking, Linux, Cybersecurity"),
-        ("Languages", "HTML, CSS"),
+        ("Languages", "Python, C++, Java, JavaScript, HTML, CSS"),
     ],
     "contact": [
         ("LinkedIn", "Juan Manuel Saucedo Muñiz"),
