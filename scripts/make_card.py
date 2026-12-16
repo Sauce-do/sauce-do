@@ -34,7 +34,7 @@ CONFIG = {
             ("Systems", "Linux, Fedora"),
         ]),
         ("Contact", [
-            ("LinkedIn", "Juan Manuel Saucedo Muñiz"),
+            ("LinkedIn", "SAUCEDO MUÑIZ JUAN MANUEL"),
         ]),
     ],
     "circle": False,   # True = recorta la foto en circulo
