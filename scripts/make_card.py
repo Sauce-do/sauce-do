@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Genera card.svg: tarjeta estilo terminal con tu foto de GitHub en ASCII.
+
+Uso:  python scripts/make_card.py card.svg
+La foto se descarga de tu perfil en cada ejecucion, asi que si la cambias,
+la tarjeta se actualiza sola en la siguiente corrida de la Action.
+"""
 import io
 import json
 import os
@@ -6,7 +12,7 @@ import sys
 import urllib.request
 from xml.sax.saxutils import escape
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 # ----------------------------- CONFIG --------------------------------------
 CONFIG = {
@@ -14,21 +20,33 @@ CONFIG = {
     "title": "sauce-do@github",
     "info": [
         ("OS", "Fedora Linux"),
-        ("WM", "Niri"),
+        ("DE", "GNOME"),
         ("Role", "Computer Engineering student"),
         ("Focus", "Networking, Linux, Cybersecurity"),
-        ("Languages", "Python, C++, Java, JavaScript, HTML, CSS"),
     ],
-    "contact": [
-        ("LinkedIn", "Juan Manuel Saucedo Muñiz"),
+    "sections": [
+        ("About", [
+            ("Building", "Networking, automation and security projects"),
+        ]),
+        ("Tech Stack", [
+            ("Languages", "Python, C++, Java, JavaScript, HTML, CSS"),
+            ("Tools", "Docker, Git"),
+            ("Systems", "Linux, Fedora"),
+        ]),
+        ("Contact", [
+            ("LinkedIn", "Juan Manuel Saucedo Muñiz"),
+        ]),
     ],
-    "circle": True,   # pone la foto en circulo
-    "invert": None,   # None = automatico, True/False para forzarlo
+    "circle": False,   # True = recorta la foto en circulo
+    "invert": None,    # None = automatico; True/False para forzarlo
+    "contrast": 1.15,   # sube (1.3) si la foto se ve muy lavada, baja (0.8) si muy dura
+    "brightness": 1.0, # sube (1.2) si se ve muy oscura, baja (0.8) si muy clara
+    "equalize": 0.35,  # 0 = tonos originales, 1 = reparte todos los tonos (mas dramatico)
+    "sharpen": 140,    # realce de bordes (0 = nada, 250 = muy fuerte)
 }
 OUT = sys.argv[1] if len(sys.argv) > 1 else "card.svg"
 # ---------------------------------------------------------------------------
 
-RAMP = " .:-=+*#%@"  # de oscuro a claro
 FONT = "'DejaVu Sans Mono','Courier New',ui-monospace,Menlo,Consolas,monospace"
 C = CONFIG
 USER = C["user"]
@@ -77,39 +95,91 @@ if os.environ.get("GITHUB_TOKEN"):
         print("aviso: no se pudieron leer las contribuciones:", e)
 
 # ------------------------------ avatar -> ASCII -----------------------------
-COLS, ROWS = 44, 24
+COLS, ROWS = 78, 44
+AF = 8
+ACW, ALH = AF * 0.6, AF * 1.1  # ancho/alto de celda del caracter
+
+STATIC_RAMP = " .'`,:;-~+=!*?#%&@"
+SYMBOLS = " .'`^\",:;-_~+=!|/\\<>()[]{}?*#%&$@"  # solo simbolos: se ve mas limpio que con letras
+LEVELS = int(os.environ.get("ASCII_LEVELS", "16"))
+
+
+def build_ramp(levels=LEVELS):
+    """Ordena los caracteres por cuanta tinta tienen realmente y escoge `levels`."""
+    for path in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+        "/usr/share/fonts/dejavu/DejaVuSansMono.ttf",
+        "DejaVuSansMono.ttf",
+    ):
+        try:
+            font = ImageFont.truetype(path, 28)
+            break
+        except OSError:
+            font = None
+    if font is None:
+        return STATIC_RAMP
+    ink = {}
+    for ch in SYMBOLS:
+        im = Image.new("L", (24, 40), 0)
+        ImageDraw.Draw(im).text((2, 2), ch, font=font, fill=255)
+        ink[ch] = sum(im.tobytes()) / (24 * 40 * 255)
+    lo, hi = min(ink.values()), max(ink.values())
+    chosen, used = [], set()
+    for i in range(levels):
+        target = lo + (hi - lo) * i / (levels - 1)
+        best = min((c for c in ink if c not in used), key=lambda c: abs(ink[c] - target))
+        used.add(best)
+        chosen.append(best)
+    return "".join(chosen)
+
+
+RAMP = build_ramp()
 
 
 def load_avatar():
-    path = os.environ.get("AVATAR_FILE")  # local
+    path = os.environ.get("AVATAR_FILE")  # solo para pruebas locales
     if path:
         return Image.open(path)
     url = (info or {}).get("avatar_url") or f"https://github.com/{USER}.png"
-    url += ("&" if "?" in url else "?") + "s=256"
+    url += ("&" if "?" in url else "?") + "s=400"
     return Image.open(io.BytesIO(http(url)))
+
+
+def circle_mask(w, h):
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, w - 1, h - 1), fill=255)
+    return m
 
 
 def to_ascii(img):
     img = img.convert("RGBA")
     bg = Image.new("RGBA", img.size, (0, 0, 0, 255))
     bg.alpha_composite(img)
-    side = min(bg.size)  # cuadrado centrado
+    side = min(bg.size)
     left, top = (bg.width - side) // 2, (bg.height - side) // 2
     g = bg.crop((left, top, left + side, top + side)).convert("L")
-    g = ImageOps.autocontrast(g, cutoff=2).resize((COLS, ROWS), Image.LANCZOS)
-    px = g.load()
 
-    def inside(x, y):
-        dx, dy = (x + .5) / COLS - .5, (y + .5) / ROWS - .5
-        return (dx * dx + dy * dy) <= .25 if C["circle"] else True
+    S = 4  # supermuestreo: trabajamos a 4x la rejilla y luego promediamos
+    g = g.resize((COLS * S, ROWS * S), Image.LANCZOS)
+    mask = circle_mask(COLS * S, ROWS * S) if C["circle"] else Image.new("L", g.size, 255)
 
+    base = ImageOps.autocontrast(g, cutoff=1)
+    eq = ImageOps.equalize(base, mask=mask)          # reparte los tonos
+    g = Image.blend(base, eq, C["equalize"])
+    g = g.filter(ImageFilter.UnsharpMask(radius=S * 1.2, percent=C["sharpen"], threshold=0))  # bordes
+    g = g.resize((COLS, ROWS), Image.BOX)            # promedio por celda
+    m = mask.resize((COLS, ROWS), Image.BOX)
+    px, mp = g.load(), m.load()
+
+    inside = lambda x, y: mp[x, y] > 127
     invert = C["invert"]
-    if invert is None:  # si el borde es claro, invierte para que el fondo quede vacio
-        ring = [px[x, y] for y in range(ROWS) for x in range(COLS)
-                if inside(x, y) and (x in (0, COLS - 1) or y in (0, ROWS - 1)
-                                     or not inside(x - 2 if x > COLS // 2 else x + 2, y))]
+    if invert is None:  # fondo claro -> invierte para que el fondo quede vacio
+        ring = [px[x, y] for y in range(ROWS) for x in range(COLS) if inside(x, y) and (
+            x in (0, COLS - 1) or y in (0, ROWS - 1) or not inside(max(x - 2, 0), y) or not inside(min(x + 2, COLS - 1), y)
+            or not inside(x, max(y - 2, 0)) or not inside(x, min(y + 2, ROWS - 1)))]
         invert = bool(ring) and sum(ring) / len(ring) > 150
 
+    n = len(RAMP)
     rows = []
     for y in range(ROWS):
         line = ""
@@ -117,10 +187,11 @@ def to_ascii(img):
             if not inside(x, y):
                 line += " "
                 continue
-            v = px[x, y]
+            v = px[x, y] / 255
+            v = max(0.0, min(1.0, (v - .5) * C["contrast"] + .5)) ** (1 / C["brightness"])
             if invert:
-                v = 255 - v
-            line += RAMP[min(len(RAMP) - 1, v * len(RAMP) // 256)]
+                v = 1 - v
+            line += RAMP[min(n - 1, int(v * n))]
         rows.append(line)
     return rows
 
@@ -128,23 +199,22 @@ def to_ascii(img):
 art = to_ascii(load_avatar())
 
 # --------------------------------- SVG --------------------------------------
-W, PAD = 900, 34
-AF = 10
-ACW, ALH = AF * 0.6, 11
+W, PAD = 960, 34
 ART_W, ART_H = COLS * ACW, ROWS * ALH
-H = int(ART_H + 2 * PAD)
-TX, RX = PAD + ART_W + 38, W - PAD
-TF = 13
-TCW, LH = TF * 0.6, 17
+TX, RX = PAD + ART_W + 34, W - PAD
+TF = 12
+TCW, LH = TF * 0.6, 16
 
 lines = [("title", C["title"]), ("blank",)]
 lines += [("kv", k, v) for k, v in C["info"]]
-lines += [("blank",), ("sec", "Contact")]
-lines += [("kv", k, v) for k, v in C["contact"]]
-lines += [("blank",), ("sec", "GitHub Stats")]
-lines += [("kv", k, str(v)) for k, v in stats.items()]
+for name, items in C["sections"] + [("GitHub Stats", [(k, str(v)) for k, v in stats.items()])]:
+    lines += [("blank",), ("sec", name)] + [("kv", k, v) for k, v in items]
 
-top = PAD + (ART_H - len(lines) * LH) / 2 + TF
+TEXT_H = len(lines) * LH
+H = int(max(ART_H, TEXT_H) + 2 * PAD)
+art_top = (H - ART_H) / 2
+text_top = (H - TEXT_H) / 2 + TF
+
 o = [
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
     f'viewBox="0 0 {W} {H}" font-family="{FONT}">',
@@ -154,13 +224,13 @@ o = [
     f'<g font-size="{AF}" fill="#c9d1d9" xml:space="preserve" style="white-space:pre">',
 ]
 for i, row in enumerate(art):
-    o.append(f'<text x="{PAD}" y="{PAD + (i + 1) * ALH - 2}" textLength="{ART_W:.1f}" '
+    o.append(f'<text x="{PAD}" y="{art_top + (i + 1) * ALH - 2:.1f}" textLength="{ART_W:.1f}" '
              f'lengthAdjust="spacing">{escape(row.replace(" ", chr(160)))}</text>')
 o.append("</g>")
 
 o.append(f'<g font-size="{TF}">')
 for i, ln in enumerate(lines):
-    y = top + i * LH
+    y = text_top + i * LH
     kind = ln[0]
     if kind == "title":
         o.append(f'<text x="{TX}" y="{y:.1f}" fill="#e6edf3" font-weight="bold">{escape(ln[1])}</text>')
