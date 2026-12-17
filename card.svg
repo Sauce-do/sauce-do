@@ -49,66 +49,69 @@
 <text x="34" y="419.1" textLength="374.4" lengthAdjust="spacing">                         ``  ``                 `    `          ` ``````~~'~' </text>
 </g>
 <g font-size="12">
-<text x="442.4" y="55.5" fill="#e6edf3" font-weight="bold">sauce-do@github</text>
-<line x1="560.4" y1="51.5" x2="926" y2="51.5" stroke="#6e7681"/>
-<text x="442.4" y="87.5" fill="#ffa657">.</text>
-<text x="456.8" y="87.5" fill="#ffa657">OS:</text>
-<text x="926" y="87.5" fill="#a5d6ff" text-anchor="end">Fedora Linux</text>
-<line x1="486.4" y1="84.5" x2="831.6" y2="84.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="103.5" fill="#ffa657">.</text>
-<text x="456.8" y="103.5" fill="#ffa657">DE:</text>
-<text x="926" y="103.5" fill="#a5d6ff" text-anchor="end">GNOME</text>
-<line x1="486.4" y1="100.5" x2="882.0" y2="100.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="119.5" fill="#ffa657">.</text>
-<text x="456.8" y="119.5" fill="#ffa657">Role:</text>
-<text x="926" y="119.5" fill="#a5d6ff" text-anchor="end">Computer Engineering student</text>
-<line x1="500.8" y1="116.5" x2="716.4" y2="116.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="135.5" fill="#ffa657">.</text>
-<text x="456.8" y="135.5" fill="#ffa657">Focus:</text>
-<text x="926" y="135.5" fill="#a5d6ff" text-anchor="end">Networking, Linux, Cybersecurity</text>
-<line x1="508.0" y1="132.5" x2="687.6" y2="132.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="167.5" fill="#e6edf3">- About -</text>
-<line x1="513.2" y1="163.5" x2="926" y2="163.5" stroke="#6e7681"/>
-<text x="442.4" y="183.5" fill="#ffa657">.</text>
-<text x="456.8" y="183.5" fill="#ffa657">Building:</text>
-<text x="926" y="183.5" fill="#a5d6ff" text-anchor="end">Networking, automation and security projects</text>
-<line x1="529.6" y1="180.5" x2="601.2" y2="180.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="215.5" fill="#e6edf3">- Tech Stack -</text>
-<line x1="549.2" y1="211.5" x2="926" y2="211.5" stroke="#6e7681"/>
-<text x="442.4" y="231.5" fill="#ffa657">.</text>
-<text x="456.8" y="231.5" fill="#ffa657">Languages:</text>
-<text x="926" y="231.5" fill="#a5d6ff" text-anchor="end">Python, C++, Java, JavaScript, HTML, CSS</text>
-<line x1="536.8" y1="228.5" x2="630.0" y2="228.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="247.5" fill="#ffa657">.</text>
-<text x="456.8" y="247.5" fill="#ffa657">Tools:</text>
-<text x="926" y="247.5" fill="#a5d6ff" text-anchor="end">Docker, Git</text>
-<line x1="508.0" y1="244.5" x2="838.8" y2="244.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="263.5" fill="#ffa657">.</text>
-<text x="456.8" y="263.5" fill="#ffa657">Systems:</text>
-<text x="926" y="263.5" fill="#a5d6ff" text-anchor="end">Linux, Fedora</text>
-<line x1="522.4" y1="260.5" x2="824.4" y2="260.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="295.5" fill="#e6edf3">- Contact -</text>
-<line x1="527.6" y1="291.5" x2="926" y2="291.5" stroke="#6e7681"/>
-<text x="442.4" y="311.5" fill="#ffa657">.</text>
-<text x="456.8" y="311.5" fill="#ffa657">LinkedIn:</text>
-<text x="926" y="311.5" fill="#a5d6ff" text-anchor="end">SAUCEDO MUÑIZ JUAN MANUEL</text>
-<line x1="529.6" y1="308.5" x2="738.0" y2="308.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="343.5" fill="#e6edf3">- GitHub Stats -</text>
-<line x1="563.6" y1="339.5" x2="926" y2="339.5" stroke="#6e7681"/>
-<text x="442.4" y="359.5" fill="#ffa657">.</text>
-<text x="456.8" y="359.5" fill="#ffa657">Repos:</text>
-<text x="926" y="359.5" fill="#a5d6ff" text-anchor="end">1</text>
-<line x1="508.0" y1="356.5" x2="910.8" y2="356.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="375.5" fill="#ffa657">.</text>
-<text x="456.8" y="375.5" fill="#ffa657">Stars:</text>
-<text x="926" y="375.5" fill="#a5d6ff" text-anchor="end">0</text>
-<line x1="508.0" y1="372.5" x2="910.8" y2="372.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="391.5" fill="#ffa657">.</text>
-<text x="456.8" y="391.5" fill="#ffa657">Contributions:</text>
-<text x="926" y="391.5" fill="#a5d6ff" text-anchor="end">12</text>
-<line x1="565.6" y1="388.5" x2="903.6" y2="388.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="442.4" y="407.5" fill="#ffa657">.</text>
-<text x="456.8" y="407.5" fill="#ffa657">Followers:</text>
-<text x="926" y="407.5" fill="#a5d6ff" text-anchor="end">0</text>
-<line x1="536.8" y1="404.5" x2="910.8" y2="404.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="47.5" fill="#e6edf3" font-weight="bold">sauce-do@github</text>
+<line x1="560.4" y1="43.5" x2="926" y2="43.5" stroke="#6e7681"/>
+<text x="442.4" y="79.5" fill="#ffa657">.</text>
+<text x="456.8" y="79.5" fill="#ffa657">OS:</text>
+<text x="926" y="79.5" fill="#a5d6ff" text-anchor="end">Fedora Linux</text>
+<line x1="486.4" y1="76.5" x2="831.6" y2="76.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="95.5" fill="#ffa657">.</text>
+<text x="456.8" y="95.5" fill="#ffa657">DE:</text>
+<text x="926" y="95.5" fill="#a5d6ff" text-anchor="end">GNOME</text>
+<line x1="486.4" y1="92.5" x2="882.0" y2="92.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="111.5" fill="#ffa657">.</text>
+<text x="456.8" y="111.5" fill="#ffa657">Role:</text>
+<text x="926" y="111.5" fill="#a5d6ff" text-anchor="end">Computer Engineering student</text>
+<line x1="500.8" y1="108.5" x2="716.4" y2="108.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="127.5" fill="#ffa657">.</text>
+<text x="456.8" y="127.5" fill="#ffa657">Focus:</text>
+<text x="926" y="127.5" fill="#a5d6ff" text-anchor="end">Networking, Linux, Cybersecurity</text>
+<line x1="508.0" y1="124.5" x2="687.6" y2="124.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="159.5" fill="#e6edf3">- About -</text>
+<line x1="513.2" y1="155.5" x2="926" y2="155.5" stroke="#6e7681"/>
+<text x="442.4" y="175.5" fill="#ffa657">.</text>
+<text x="456.8" y="175.5" fill="#ffa657">Building:</text>
+<text x="926" y="175.5" fill="#a5d6ff" text-anchor="end">Networking, automation and security projects, Full-stack web design, Machine Learning</text>
+<text x="442.4" y="191.5" fill="#ffa657">.</text>
+<text x="456.8" y="191.5" fill="#ffa657">Languages:</text>
+<text x="926" y="191.5" fill="#a5d6ff" text-anchor="end">Spanish, English</text>
+<line x1="536.8" y1="188.5" x2="802.8" y2="188.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="223.5" fill="#e6edf3">- Tech Stack -</text>
+<line x1="549.2" y1="219.5" x2="926" y2="219.5" stroke="#6e7681"/>
+<text x="442.4" y="239.5" fill="#ffa657">.</text>
+<text x="456.8" y="239.5" fill="#ffa657">Programming Languages:</text>
+<text x="926" y="239.5" fill="#a5d6ff" text-anchor="end">Python, C++, Java, JavaScript, HTML, CSS</text>
+<line x1="623.2" y1="236.5" x2="630.0" y2="236.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="255.5" fill="#ffa657">.</text>
+<text x="456.8" y="255.5" fill="#ffa657">Tools:</text>
+<text x="926" y="255.5" fill="#a5d6ff" text-anchor="end">Docker, Git</text>
+<line x1="508.0" y1="252.5" x2="838.8" y2="252.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="271.5" fill="#ffa657">.</text>
+<text x="456.8" y="271.5" fill="#ffa657">Systems:</text>
+<text x="926" y="271.5" fill="#a5d6ff" text-anchor="end">Linux, Fedora</text>
+<line x1="522.4" y1="268.5" x2="824.4" y2="268.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="303.5" fill="#e6edf3">- Contact -</text>
+<line x1="527.6" y1="299.5" x2="926" y2="299.5" stroke="#6e7681"/>
+<text x="442.4" y="319.5" fill="#ffa657">.</text>
+<text x="456.8" y="319.5" fill="#ffa657">LinkedIn:</text>
+<text x="926" y="319.5" fill="#a5d6ff" text-anchor="end">SAUCEDO MUÑIZ JUAN MANUEL</text>
+<line x1="529.6" y1="316.5" x2="738.0" y2="316.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="351.5" fill="#e6edf3">- GitHub Stats -</text>
+<line x1="563.6" y1="347.5" x2="926" y2="347.5" stroke="#6e7681"/>
+<text x="442.4" y="367.5" fill="#ffa657">.</text>
+<text x="456.8" y="367.5" fill="#ffa657">Repos:</text>
+<text x="926" y="367.5" fill="#a5d6ff" text-anchor="end">1</text>
+<line x1="508.0" y1="364.5" x2="910.8" y2="364.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="383.5" fill="#ffa657">.</text>
+<text x="456.8" y="383.5" fill="#ffa657">Stars:</text>
+<text x="926" y="383.5" fill="#a5d6ff" text-anchor="end">0</text>
+<line x1="508.0" y1="380.5" x2="910.8" y2="380.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="399.5" fill="#ffa657">.</text>
+<text x="456.8" y="399.5" fill="#ffa657">Contributions:</text>
+<text x="926" y="399.5" fill="#a5d6ff" text-anchor="end">13</text>
+<line x1="565.6" y1="396.5" x2="903.6" y2="396.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<text x="442.4" y="415.5" fill="#ffa657">.</text>
+<text x="456.8" y="415.5" fill="#ffa657">Followers:</text>
+<text x="926" y="415.5" fill="#a5d6ff" text-anchor="end">0</text>
+<line x1="536.8" y1="412.5" x2="910.8" y2="412.5" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
 </g></svg>
