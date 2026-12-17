@@ -206,11 +206,38 @@ TX, RX = PAD + ART_W + 34, W - PAD
 TF = 12
 TCW, LH = TF * 0.6, 16
 
-lines = [("title", C["title"]), ("blank",)]
-lines += [("kv", k, v) for k, v in C["info"]]
-for name, items in C["sections"] + [("GitHub Stats", [(k, str(v)) for k, v in stats.items()])]:
-    lines += [("blank",), ("sec", name)] + [("kv", k, v) for k, v in items]
+KX = TX + 2 * TCW  # donde empieza el nombre de cada dato
 
+def kv_lines(key, val):
+    """Si el valor es muy largo para la linea, lo parte en varias (alineadas a la derecha)."""
+    val = str(val)
+    first = int((RX - KX - 4) / TCW) - (len(key) + 1)  # caracteres que caben junto a la clave
+    full = int((RX - KX) / TCW)                        # caracteres en lineas de continuacion
+    if len(val) <= first:
+        return [("kv", key, val)]
+    comma = "," in val
+    items = [t.strip() for t in val.split(",")] if comma else val.split(" ")
+    sep = ", " if comma else " "
+    chunks, cur, limit = [], [], first
+    for i, it in enumerate(items):
+        extra = 1 if comma and i < len(items) - 1 else 0  # coma al final de la linea
+        if cur and len(sep.join(cur + [it])) + extra > limit:
+            chunks.append(sep.join(cur) + ("," if comma else ""))
+            cur, limit = [it], full
+        else:
+            cur.append(it)
+    chunks.append(sep.join(cur))
+    return [("kv", key, chunks[0])] + [("cont", c) for c in chunks[1:]]
+
+
+lines = [("title", C["title"]), ("blank",)]
+for k, v in C["info"]:
+    lines += kv_lines(k, v)
+for name, items in C["sections"] + [("GitHub Stats", [(k, str(v)) for k, v in stats.items()])]:
+    lines += [("blank",), ("sec", name)]
+    for k, v in items:
+        lines += kv_lines(k, v)
+    
 TEXT_H = len(lines) * LH
 H = int(max(ART_H, TEXT_H) + 2 * PAD)
 art_top = (H - ART_H) / 2
@@ -242,6 +269,8 @@ for i, ln in enumerate(lines):
         o.append(f'<text x="{TX}" y="{y:.1f}" fill="#e6edf3">{escape(label)}</text>')
         x1 = TX + len(label) * TCW + 6
         o.append(f'<line x1="{x1:.1f}" y1="{y-4:.1f}" x2="{RX}" y2="{y-4:.1f}" stroke="#6e7681"/>')
+    elif kind == "cont":
+        o.append(f'<text x="{RX}" y="{y:.1f}" fill="#a5d6ff" text-anchor="end">{escape(ln[1])}</text>')
     elif kind == "kv":
         key, val = f"{ln[1]}:", ln[2]
         kx = TX + 2 * TCW
