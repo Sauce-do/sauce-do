@@ -71,9 +71,9 @@
 <line x1="513.2" y1="154.0" x2="926" y2="154.0" stroke="#6e7681"/>
 <text x="442.4" y="174.0" fill="#ffa657">.</text>
 <text x="456.8" y="174.0" fill="#ffa657">Building:</text>
-<text x="926" y="174.0" fill="#a5d6ff" text-anchor="end">Networking, automation and security projects,</text>
+<text x="926" y="174.0" fill="#a5d6ff" text-anchor="end">Networking, Automation and security projects,</text>
 <line x1="529.6" y1="171.0" x2="594.0" y2="171.0" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
-<text x="926" y="190.0" fill="#a5d6ff" text-anchor="end">Full-stack web design, Machine Learning</text>
+<text x="926" y="190.0" fill="#a5d6ff" text-anchor="end">Web design, Machine Learning</text>
 <text x="442.4" y="206.0" fill="#ffa657">.</text>
 <text x="456.8" y="206.0" fill="#ffa657">Languages:</text>
 <text x="926" y="206.0" fill="#a5d6ff" text-anchor="end">Spanish, English</text>
@@ -110,7 +110,7 @@
 <line x1="508.0" y1="395.0" x2="910.8" y2="395.0" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
 <text x="442.4" y="414.0" fill="#ffa657">.</text>
 <text x="456.8" y="414.0" fill="#ffa657">Contributions:</text>
-<text x="926" y="414.0" fill="#a5d6ff" text-anchor="end">14</text>
+<text x="926" y="414.0" fill="#a5d6ff" text-anchor="end">15</text>
 <line x1="565.6" y1="411.0" x2="903.6" y2="411.0" stroke="#6e7681" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 5"/>
 <text x="442.4" y="430.0" fill="#ffa657">.</text>
 <text x="456.8" y="430.0" fill="#ffa657">Followers:</text>
