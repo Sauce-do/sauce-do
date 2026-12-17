@@ -26,7 +26,7 @@ CONFIG = {
     ],
     "sections": [
         ("About", [
-            ("Building", "Networking, Automation and security projects, Web design, Machine Learning"),
+            ("Building", "Networking, Web Design, Machine Learning"),
             ("Languages", "Spanish, English"),
         ]),
         ("Tech Stack", [
