@@ -26,10 +26,11 @@ CONFIG = {
     ],
     "sections": [
         ("About", [
-            ("Building", "Networking, automation and security projects"),
+            ("Building", "Networking, automation and security projects, Full-stack web design, Machine Learning"),
+            ("Languages", "Spanish, English"),
         ]),
         ("Tech Stack", [
-            ("Languages", "Python, C++, Java, JavaScript, HTML, CSS"),
+            ("Programming Languages", "Python, C++, Java, JavaScript, HTML, CSS"),
             ("Tools", "Docker, Git"),
             ("Systems", "Linux, Fedora"),
         ]),
@@ -37,7 +38,7 @@ CONFIG = {
             ("LinkedIn", "SAUCEDO MUÑIZ JUAN MANUEL"),
         ]),
     ],
-    "circle": False,   # True = recorta la foto en circulo
+    "circle": False,   # recorta la foto en circulo
     "invert": None,    # None = automatico; True/False para forzarlo
     "contrast": 1.15,   # sube (1.3) si la foto se ve muy lavada, baja (0.8) si muy dura
     "brightness": 1.0, # sube (1.2) si se ve muy oscura, baja (0.8) si muy clara
